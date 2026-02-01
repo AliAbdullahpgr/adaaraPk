@@ -1,18 +1,17 @@
 import "~/styles/globals.css";
 
-import { Inter, Playfair_Display } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import { type Metadata } from "next";
 import { Toaster } from "react-hot-toast";
 
 import { TRPCReactProvider } from "~/trpc/react";
 import { SITE } from "~/lib/constants";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
   display: "swap",
   preload: true,
-  fallback: ["system-ui", "arial"],
 });
 
 const playfair = Playfair_Display({
@@ -20,7 +19,6 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   display: "swap",
   preload: true,
-  fallback: ["Georgia", "serif"],
 });
 
 export const metadata: Metadata = {
@@ -78,8 +76,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen font-sans">
+    <html lang="en" className={`${dmSans.variable} ${playfair.variable}`}>
+      <body className="min-h-screen font-sans antialiased text-charcoal-800 bg-cream-50 selection:bg-emerald-500/30">
         <TRPCReactProvider>
           {children}
           <Toaster
@@ -89,6 +87,7 @@ export default function RootLayout({
               style: {
                 background: "#2D2D2D",
                 color: "#FDF8F3",
+                fontFamily: "var(--font-dm-sans)",
               },
               success: {
                 iconTheme: {

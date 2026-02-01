@@ -1,96 +1,81 @@
+"use client";
+
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "~/components/ui/Button";
-import { WhatsAppButton } from "~/components/ui/WhatsAppButton";
-import { SITE } from "~/lib/constants";
 
 export function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const fadeUp = prefersReducedMotion
+    ? {}
+    : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center bg-pattern bg-cream overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/2 -right-1/2 w-full h-full bg-gradient-to-bl from-emerald/5 to-transparent rounded-full" />
-        <div className="absolute -bottom-1/2 -left-1/2 w-full h-full bg-gradient-to-tr from-gold/5 to-transparent rounded-full" />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cream pt-20">
+      {/* Background Elements - removed duplicate noise (body has it globally) */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-1/4 -right-24 w-96 h-96 bg-emerald-100/50 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 -left-24 w-96 h-96 bg-gold-100/30 rounded-full blur-3xl" />
       </div>
 
-      {/* Embroidery Pattern Overlay */}
-      <div className="absolute inset-0 opacity-[0.03]">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <pattern id="embroidery" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-            <path d="M30 5 L35 15 L45 15 L37 22 L40 32 L30 26 L20 32 L23 22 L15 15 L25 15 Z" fill="#1B4D3E" />
-          </pattern>
-          <rect width="100%" height="100%" fill="url(#embroidery)" />
-        </svg>
-      </div>
+      <div className="container-custom relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Text Content */}
+        <div className="lg:col-span-8 lg:col-start-3 text-center">
+          <motion.div
+            {...fadeUp}
+            transition={prefersReducedMotion ? {} : { duration: 0.6 }}
+            className="mb-8"
+          >
+            <span className="inline-block text-xs md:text-sm font-medium uppercase tracking-[0.3em] text-emerald-800 mb-4 border border-emerald-800/20 px-4 py-1.5 rounded-full">
+              Est. 2024 • Rajanpur
+            </span>
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-charcoal-900 leading-[0.9] tracking-tight mb-6">
+              <span className="block text-emerald-900">Handcrafted</span>
+              <span className="block italic font-light text-gold-600">Perfection</span>
+            </h1>
+          </motion.div>
 
-      <div className="container-custom relative z-10 text-center px-4 py-20 md:py-32">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald/10 px-4 py-2 mb-6 animate-fade-in">
-          <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
-          <span className="text-sm font-medium text-emerald">Handcrafted with Love</span>
-        </div>
+          <motion.p
+            {...fadeUp}
+            transition={prefersReducedMotion ? {} : { duration: 0.6, delay: 0.2 }}
+            className="text-lg md:text-xl text-charcoal-600 max-w-2xl mx-auto mb-10 font-light leading-relaxed text-balance"
+          >
+            Discover the timeless elegance of traditional hand-embroidery.
+            Each piece is a masterpiece, woven with history and crafted for the modern soul.
+          </motion.p>
 
-        {/* Main Heading */}
-        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-charcoal mb-4 animate-fade-in-up">
-          <span className="text-emerald">{SITE.name.split(" ")[0]}</span>{" "}
-          <span className="text-emerald">{SITE.name.split(" ")[1]}</span>{" "}
-          <span className="text-gold">{SITE.name.split(" ")[2]}</span>
-        </h1>
-
-        {/* Tagline */}
-        <p className="font-serif text-xl md:text-2xl text-charcoal-600 mb-4 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-          {SITE.tagline}
-        </p>
-
-        {/* Description */}
-        <p className="text-charcoal-500 max-w-2xl mx-auto mb-8 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-          Traditional hand-embroidered shirts & trousers from Rajanpur. 
-          Every piece is crafted with dedication by skilled artisans, 
-          bringing you authentic Pakistani craftsmanship at honest prices.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-          <Link href="/gallery?category=shirts">
-            <Button variant="primary" size="lg">
-              Shop Shirts
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </Link>
-          <Link href="/gallery?category=trousers">
-            <Button variant="outline" size="lg">
-              Shop Trousers
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </Link>
-          <WhatsAppButton className="sm:ml-2" />
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-6 md:gap-12 text-charcoal-500 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-emerald">100%</span>
-            <span className="text-sm">Handmade</span>
-          </div>
-          <div className="h-8 w-px bg-charcoal-200 hidden sm:block" />
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-emerald">500+</span>
-            <span className="text-sm">Happy Customers</span>
-          </div>
-          <div className="h-8 w-px bg-charcoal-200 hidden sm:block" />
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-emerald">COD</span>
-            <span className="text-sm">Available</span>
-          </div>
+          <motion.div
+            {...fadeUp}
+            transition={prefersReducedMotion ? {} : { duration: 0.6, delay: 0.4 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <Link href="/gallery">
+              <Button className="h-12 px-8 text-sm uppercase tracking-widest bg-charcoal-900 text-white hover:bg-emerald-900 w-full sm:w-auto">
+                Shop Collection
+              </Button>
+            </Link>
+            <Link href="/about">
+              <Button variant="outline" className="h-12 px-8 text-sm uppercase tracking-widest border-charcoal-200 hover:bg-charcoal-50 w-full sm:w-auto group">
+                Our Story <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 rounded-full border-2 border-emerald/30 flex items-start justify-center p-2">
-          <div className="w-1 h-2 bg-emerald rounded-full animate-pulse" />
-        </div>
-      </div>
+      <motion.div
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={prefersReducedMotion ? {} : { delay: 1, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <span className="text-[10px] uppercase tracking-widest text-charcoal-500">Scroll</span>
+        <div className="w-px h-12 bg-charcoal-300" />
+      </motion.div>
     </section>
   );
 }
+

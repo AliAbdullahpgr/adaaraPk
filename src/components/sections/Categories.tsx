@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { api } from "~/trpc/react";
 import { Skeleton } from "~/components/ui/Skeleton";
 
@@ -16,11 +16,10 @@ export function Categories() {
           <div className="text-center mb-12">
             <Skeleton className="h-4 w-24 mx-auto mb-2" />
             <Skeleton className="h-10 w-64 mx-auto mb-4" />
-            <Skeleton className="h-6 w-96 mx-auto" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Skeleton className="aspect-[4/3] rounded-2xl" />
-            <Skeleton className="aspect-[4/3] rounded-2xl" />
+            <Skeleton className="aspect-[4/3] rounded-sm" />
+            <Skeleton className="aspect-[4/3] rounded-sm" />
           </div>
         </div>
       </section>
@@ -28,26 +27,24 @@ export function Categories() {
   }
 
   return (
-    <section className="section bg-cream">
-      <div className="container-custom">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <span className="inline-block text-sm font-medium uppercase tracking-wider text-gold mb-2">
-            Browse By
-          </span>
-          <h2 className="section-title">Our Categories</h2>
-          <p className="section-subtitle">
-            Explore our collection of hand-embroidered traditional wear
-          </p>
+    <section className="section bg-cream relative">
+      {/* Background Elements */}
+      <div className="absolute top-1/2 left-0 w-64 h-64 bg-emerald-100/30 rounded-full blur-3xl -translate-y-1/2 -ml-32 pointer-events-none" />
+
+      <div className="container-custom relative z-10">
+        <div className="flex flex-col md:flex-row items-end justify-between mb-12 px-2">
+          <h2 className="font-serif text-3xl md:text-5xl font-medium text-charcoal-900">
+            Browse by Category
+          </h2>
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {categories?.map((category) => (
             <Link
               key={category.id}
               href={`/gallery?category=${category.slug}`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-emerald shadow-lg"
+              className="group relative aspect-[16/10] overflow-hidden bg-charcoal-200"
             >
               {/* Background Image */}
               {category.image && (
@@ -55,29 +52,26 @@ export function Categories() {
                   src={category.image}
                   alt={category.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
               )}
 
               {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/40 to-transparent transition-all duration-300 group-hover:from-charcoal/90" />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500" />
 
               {/* Content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-end p-8 text-center">
-                <h3 className="font-serif text-3xl md:text-4xl font-bold text-white mb-2">
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+                <span className="text-xs uppercase tracking-[0.2em] text-white/80 mb-2 opacity-0 transform translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 delay-100">
+                  Collection
+                </span>
+                <h3 className="font-serif text-4xl md:text-5xl font-light text-white mb-6">
                   {category.name}
                 </h3>
-                <p className="text-cream-200 mb-4">
-                  {category._count.products} Products Available
-                </p>
-                <div className="flex items-center gap-2 text-gold font-semibold transition-all group-hover:gap-3">
-                  Shop {category.name}
-                  <ChevronRight className="h-5 w-5" />
+                <div className="inline-flex items-center gap-2 text-white border border-white/30 px-6 py-2 rounded-full backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-charcoal-900 hover:border-white">
+                  <span className="text-xs uppercase tracking-widest font-medium">Explore</span>
+                  <ArrowRight className="h-4 w-4" />
                 </div>
               </div>
-
-              {/* Decorative Border */}
-              <div className="absolute inset-4 border-2 border-white/20 rounded-xl pointer-events-none transition-all duration-300 group-hover:inset-6 group-hover:border-gold/40" />
             </Link>
           ))}
         </div>
