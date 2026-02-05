@@ -9,27 +9,26 @@ export const COLORS = {
 
 // Contact Information
 export const CONTACT = {
-  whatsapp: "03199119572",
-  instagram: "@ahmadrafayhandwork",
-  facebook: "Ahmad Rafay Handwork",
-  instagramUrl: "https://instagram.com/ahmadrafayhandwork",
-  facebookUrl: "https://facebook.com/ahmadrafayhandwork",
+  whatsapp: "03188539704",
+  phone: "03188539704",
+  instagram: "@adaraa.pk",
+  instagramUrl: "https://www.instagram.com/adaraa.pk?utm_source=qr&igsh=anl4azAybWc3NWJn",
+  location: "Multan, Pakistan",
 } as const;
 
 // Site Information
 export const SITE = {
-  name: "Ahmad Rafay Handwork",
-  tagline: "Beautiful Embroidery, Honest Prices",
+  name: "AdaaraPk",
+  tagline: "Comfort · Quality · Honest Pricing",
   description:
-    "Traditional hand-embroidered shirts & trousers from Rajanpur. Quality embroidery at honest prices.",
-  url: "https://ahmadrafayhandwork.com",
+    "Everyday Pakistani wear for confident women. Comfort, quality, and honest pricing with nationwide delivery.",
+  url: "https://adaarapk.com",
 } as const;
 
 // Navigation Links
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/gallery?category=shirts", label: "Shirts" },
-  { href: "/gallery?category=trousers", label: "Trousers" },
+  { href: "/gallery", label: "Collection" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;
@@ -45,24 +44,24 @@ export const ADMIN_NAV_LINKS = [
 // Why Choose Us Items
 export const WHY_CHOOSE_US = [
   {
-    icon: "Hand",
-    title: "Handcrafted",
-    description: "Every stitch made by skilled artisans from Rajanpur",
+    icon: "Sparkles",
+    title: "Premium Comfort",
+    description: "Soft, breathable fabrics perfect for everyday Pakistani wear",
   },
   {
-    icon: "Banknote",
-    title: "Affordable",
-    description: "Quality embroidery at honest, fair prices",
+    icon: "BadgeCheck",
+    title: "Quality Assured",
+    description: "Carefully crafted with attention to every detail",
   },
   {
-    icon: "Heart",
-    title: "For Women",
-    description: "Designed for elegance, comfort & traditional beauty",
+    icon: "Tag",
+    title: "Honest Pricing",
+    description: "No hidden costs - what you see is what you pay",
   },
   {
     icon: "Truck",
-    title: "Nationwide",
-    description: "Delivery across Pakistan with care",
+    title: "Nationwide Delivery",
+    description: "Fast & reliable delivery across all of Pakistan",
   },
 ] as const;
 
@@ -71,19 +70,19 @@ export const ORDER_STEPS = [
   {
     step: 1,
     title: "Browse",
-    description: "Explore our collection of shirts & trousers",
+    description: "Explore our collection of everyday wear",
     icon: "Search",
   },
   {
     step: 2,
-    title: "Message Us",
-    description: "Contact us on WhatsApp or social media",
+    title: "Contact Us",
+    description: "Reach out via WhatsApp or Instagram",
     icon: "MessageCircle",
   },
   {
     step: 3,
-    title: "Receive",
-    description: "Get your beautiful embroidered wear delivered",
+    title: "Delivered",
+    description: "Receive your order anywhere in Pakistan",
     icon: "Package",
   },
 ] as const;

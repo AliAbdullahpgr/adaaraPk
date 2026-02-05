@@ -1,75 +1,122 @@
 import Image from "next/image";
+import { MapPin, Clock, Heart, Truck } from "lucide-react";
 
 export function About() {
   return (
-    <section id="about" className="section bg-white">
-      <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section id="about" className="py-20 md:py-28 bg-gradient-to-br from-cream via-white to-cream/50 relative overflow-hidden">
+      {/* Decorative Background */}
+      <div className="absolute top-20 right-0 w-96 h-96 bg-emerald/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl" />
+
+      <div className="container-custom relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Image Side */}
-          <div className="relative">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div className="relative order-2 lg:order-1">
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
               <Image
                 src="/rajanpur.jpg"
-                alt="Artisan creating hand embroidery in Rajanpur"
+                alt="AdaaraPk - Women's clothing from Multan"
                 fill
                 className="object-cover"
               />
+              {/* Overlay Gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-emerald/20 to-transparent" />
             </div>
-            
+
             {/* Decorative Elements */}
-            <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-gold/20 rounded-2xl -z-10" />
-            <div className="absolute -top-6 -left-6 w-32 h-32 border-4 border-emerald/20 rounded-2xl -z-10" />
+            <div className="absolute -bottom-8 -right-8 w-56 h-56 bg-gradient-to-br from-gold/20 to-gold/5 rounded-3xl -z-10" />
+            <div className="absolute -top-8 -left-8 w-40 h-40 border-4 border-emerald/10 rounded-3xl -z-10" />
 
             {/* Experience Badge */}
-            <div className="absolute bottom-8 -right-4 lg:right-8 bg-white rounded-xl shadow-lg p-4 text-center">
-              <span className="block text-3xl font-bold text-emerald">5+</span>
-              <span className="text-sm text-charcoal-500">Years of<br />Craftsmanship</span>
+            <div className="absolute bottom-6 -right-4 lg:right-6 bg-white rounded-2xl shadow-xl p-5 text-center border border-charcoal/5">
+              <div className="flex items-center justify-center w-12 h-12 bg-emerald/10 rounded-full mx-auto mb-2">
+                <Clock className="w-6 h-6 text-emerald" />
+              </div>
+              <span className="block text-4xl font-bold text-emerald">4+</span>
+              <span className="text-sm text-charcoal-500 font-medium">Years of<br />Experience</span>
+            </div>
+
+            {/* Location Badge */}
+            <div className="absolute top-6 -left-4 lg:left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-charcoal/5">
+              <div className="flex items-center justify-center w-10 h-10 bg-gold/10 rounded-full">
+                <MapPin className="w-5 h-5 text-gold" />
+              </div>
+              <div>
+                <span className="block text-sm font-semibold text-charcoal">Multan</span>
+                <span className="text-xs text-charcoal-500">Pakistan</span>
+              </div>
             </div>
           </div>
 
           {/* Content Side */}
-          <div>
-            <span className="inline-block text-sm font-medium uppercase tracking-wider text-gold mb-2">
+          <div className="order-1 lg:order-2">
+            <span className="inline-block px-4 py-1.5 bg-emerald/10 text-emerald rounded-full text-sm font-medium uppercase tracking-wider mb-4">
               Our Story
             </span>
-            <h2 className="section-title mb-6">
-              From Rajanpur<br />
-              <span className="text-emerald">With Love</span>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-6 leading-tight">
+              From Multan,<br />
+              <span className="text-emerald">For Confident Women</span>
             </h2>
 
-            <div className="space-y-4 text-charcoal-600">
+            <div className="space-y-5 text-charcoal-600 text-lg leading-relaxed">
               <p>
-                Deep in the heart of Rajanpur lies a tradition of embroidery that has been 
-                passed down through generations. At Ahmad Rafay Handwork, we carry forward 
-                this beautiful legacy, bringing you authentic hand-embroidered pieces that 
-                tell a story of dedication and artistry.
+                <span className="font-semibold text-charcoal">AdaaraPk</span> is a women's clothing brand
+                born in the heart of Multan, Pakistan. With over <span className="font-semibold text-emerald">4 years of experience</span>,
+                we've been dedicated to providing everyday Pakistani wear that combines comfort,
+                quality, and style.
               </p>
               <p>
-                Every stitch in our collection is made by skilled artisans who have 
-                mastered their craft over decades. We believe that every woman deserves 
-                beautiful traditional wear without breaking the bank – that's why we offer 
-                quality embroidery at honest, fair prices.
+                We believe every woman deserves clothing that makes her feel confident without
+                compromising on comfort or breaking the bank. That's our promise — beautiful,
+                quality clothing at honest prices.
               </p>
               <p>
-                From classic motifs to contemporary designs, each piece reflects the rich 
-                cultural heritage of our region while meeting modern-day elegance. When you 
-                wear our creations, you wear a piece of history, handcrafted just for you.
+                From casual everyday wear to elegant pieces for special occasions, our
+                collection is designed for the modern Pakistani woman who values both
+                tradition and contemporary style.
               </p>
             </div>
 
-            {/* Values */}
-            <div className="mt-8 grid grid-cols-3 gap-4">
-              <div className="text-center p-4 bg-cream rounded-xl">
-                <span className="block text-2xl font-bold text-emerald">100%</span>
-                <span className="text-sm text-charcoal-500">Handmade</span>
+            {/* Values Grid */}
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              <div className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border border-charcoal/5 transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div className="flex items-center justify-center w-12 h-12 bg-emerald/10 rounded-xl">
+                  <Heart className="w-6 h-6 text-emerald" />
+                </div>
+                <div>
+                  <span className="block text-2xl font-bold text-charcoal">100%</span>
+                  <span className="text-sm text-charcoal-500">Quality Fabric</span>
+                </div>
               </div>
-              <div className="text-center p-4 bg-cream rounded-xl">
-                <span className="block text-2xl font-bold text-emerald">Fair</span>
-                <span className="text-sm text-charcoal-500">Prices</span>
+
+              <div className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border border-charcoal/5 transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div className="flex items-center justify-center w-12 h-12 bg-gold/10 rounded-xl">
+                  <span className="text-gold font-bold text-lg">PKR</span>
+                </div>
+                <div>
+                  <span className="block text-2xl font-bold text-charcoal">Honest</span>
+                  <span className="text-sm text-charcoal-500">Pricing</span>
+                </div>
               </div>
-              <div className="text-center p-4 bg-cream rounded-xl">
-                <span className="block text-2xl font-bold text-emerald">PK</span>
-                <span className="text-sm text-charcoal-500">Delivery</span>
+
+              <div className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border border-charcoal/5 transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div className="flex items-center justify-center w-12 h-12 bg-emerald/10 rounded-xl">
+                  <Truck className="w-6 h-6 text-emerald" />
+                </div>
+                <div>
+                  <span className="block text-2xl font-bold text-charcoal">Nationwide</span>
+                  <span className="text-sm text-charcoal-500">Delivery</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border border-charcoal/5 transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div className="flex items-center justify-center w-12 h-12 bg-gold/10 rounded-xl">
+                  <Clock className="w-6 h-6 text-gold" />
+                </div>
+                <div>
+                  <span className="block text-2xl font-bold text-charcoal">4+</span>
+                  <span className="text-sm text-charcoal-500">Years Experience</span>
+                </div>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 {
-  "name": "ahmad-rafay-handwork",
+  "name": "adaarapk",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -13,6 +13,7 @@
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "db:create-admin": "tsx prisma/create-admin.ts",
     "db:studio": "prisma studio",
     "postinstall": "prisma generate"
   },

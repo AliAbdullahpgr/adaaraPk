@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Starting database seed...");
+  console.log("Starting database seed...");
 
   // Clear existing data
   await prisma.productImage.deleteMany();
@@ -13,106 +13,95 @@ async function main() {
   await prisma.admin.deleteMany();
   await prisma.siteSettings.deleteMany();
 
-  // Create categories
-  const shirtsCategory = await prisma.category.create({
+  // Create categories for women's clothing
+  const everydayCategory = await prisma.category.create({
     data: {
-      name: "Shirts",
-      slug: "shirts",
-      description: "Hand-embroidered traditional shirts for women",
-      image: "https://placehold.co/600x400/1B4D3E/FDF8F3?text=Shirts",
+      name: "Everyday Wear",
+      slug: "everyday-wear",
+      description: "Comfortable everyday Pakistani wear for women",
+      image: "https://placehold.co/600x400/1B4D3E/FDF8F3?text=Everyday+Wear",
     },
   });
 
-  const trousersCategory = await prisma.category.create({
+  const casualCategory = await prisma.category.create({
     data: {
-      name: "Trousers",
-      slug: "trousers",
-      description: "Elegantly embroidered trousers",
-      image: "https://placehold.co/600x400/1B4D3E/FDF8F3?text=Trousers",
+      name: "Casual Collection",
+      slug: "casual-collection",
+      description: "Casual and stylish clothing for daily comfort",
+      image: "https://placehold.co/600x400/1B4D3E/FDF8F3?text=Casual",
     },
   });
 
-  console.log("✅ Categories created");
+  const formalCategory = await prisma.category.create({
+    data: {
+      name: "Formal Wear",
+      slug: "formal-wear",
+      description: "Elegant formal wear for special occasions",
+      image: "https://placehold.co/600x400/D4AF37/2D2D2D?text=Formal",
+    },
+  });
+
+  console.log("Categories created");
 
   // Create products
   const products = [
     {
-      name: "Floral Embroidered Shirt",
-      slug: "floral-embroidered-shirt",
+      name: "Cotton Comfort Suit",
+      slug: "cotton-comfort-suit",
       description:
-        "Beautiful floral patterns hand-embroidered on premium cotton fabric. Perfect for casual and semi-formal occasions.",
+        "Breathable cotton suit perfect for everyday wear. Comfortable, stylish, and easy to maintain.",
       price: 2500,
-      categoryId: shirtsCategory.id,
+      categoryId: everydayCategory.id,
       featured: true,
       inStock: true,
     },
     {
-      name: "Classic White Kurta",
-      slug: "classic-white-kurta",
+      name: "Classic Lawn Dress",
+      slug: "classic-lawn-dress",
       description:
-        "Timeless white kurta with delicate thread work along the neckline and sleeves. A wardrobe essential.",
-      price: 1800,
-      categoryId: shirtsCategory.id,
-      featured: true,
-      inStock: true,
-    },
-    {
-      name: "Traditional Motif Shirt",
-      slug: "traditional-motif-shirt",
-      description:
-        "Authentic Rajanpuri motifs showcasing our heritage. Each piece is a work of art passed down through generations.",
+        "Premium lawn fabric dress with elegant print. Ideal for summer and spring seasons.",
       price: 3200,
-      categoryId: shirtsCategory.id,
-      featured: false,
+      categoryId: everydayCategory.id,
+      featured: true,
       inStock: true,
     },
     {
-      name: "Summer Breeze Shirt",
-      slug: "summer-breeze-shirt",
+      name: "Summer Breeze Kurta",
+      slug: "summer-breeze-kurta",
       description:
-        "Light and airy fabric with subtle embroidery. Ideal for summer wear.",
+        "Light and airy kurta perfect for hot summer days. Available in multiple colors.",
+      price: 1800,
+      categoryId: casualCategory.id,
+      featured: true,
+      inStock: true,
+    },
+    {
+      name: "Printed Cotton Set",
+      slug: "printed-cotton-set",
+      description:
+        "Beautiful printed cotton 2-piece set. Comfortable for all-day wear.",
       price: 2200,
-      categoryId: shirtsCategory.id,
+      categoryId: casualCategory.id,
       featured: false,
       inStock: true,
     },
     {
-      name: "Embroidered Palazzo Trouser",
-      slug: "embroidered-palazzo-trouser",
+      name: "Elegant Formal Suit",
+      slug: "elegant-formal-suit",
       description:
-        "Flowing palazzo style with intricate embroidery along the hem. Comfortable and elegant.",
-      price: 1500,
-      categoryId: trousersCategory.id,
+        "Sophisticated formal suit for special occasions and events.",
+      price: 4500,
+      categoryId: formalCategory.id,
       featured: true,
       inStock: true,
     },
     {
-      name: "Cotton Embroidered Trouser",
-      slug: "cotton-embroidered-trouser",
+      name: "Designer Party Wear",
+      slug: "designer-party-wear",
       description:
-        "Premium cotton trousers with beautiful side embroidery. Perfect for everyday elegance.",
-      price: 1200,
-      categoryId: trousersCategory.id,
-      featured: true,
-      inStock: true,
-    },
-    {
-      name: "Silk Thread Work Trouser",
-      slug: "silk-thread-work-trouser",
-      description:
-        "Luxurious silk thread embroidery on premium fabric. For special occasions.",
-      price: 2000,
-      categoryId: trousersCategory.id,
-      featured: false,
-      inStock: true,
-    },
-    {
-      name: "Casual Embroidered Trouser",
-      slug: "casual-embroidered-trouser",
-      description:
-        "Simple yet elegant embroidery for casual everyday wear.",
-      price: 1000,
-      categoryId: trousersCategory.id,
+        "Stunning party wear dress with intricate details. Make a statement at any event.",
+      price: 5500,
+      categoryId: formalCategory.id,
       featured: false,
       inStock: true,
     },
@@ -142,40 +131,44 @@ async function main() {
     });
   }
 
-  console.log("✅ Products created with images");
+  console.log("Products created with images");
 
-  // Create super admin user from env variables
-  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@ahmadrafay.com";
+  // Create admin user
+  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@adaarapk.com";
   const adminPassword = process.env.ADMIN_PASSWORD ?? "admin123";
   const hashedPassword = await bcrypt.hash(adminPassword, 12);
   await prisma.admin.create({
     data: {
       email: adminEmail,
       passwordHash: hashedPassword,
-      name: "Super Admin",
+      name: "AdaaraPk Admin",
     },
   });
 
-  console.log(`✅ Super Admin created (email: ${adminEmail})`);
+  console.log(`Admin created (email: ${adminEmail})`);
 
-  // Create site settings
+  // Create site settings for AdaaraPk
   await prisma.siteSettings.create({
     data: {
       id: "default",
-      siteName: "Ahmad Rafay Handwork",
-      tagline: "Beautiful Embroidery, Honest Prices",
-      whatsapp: "03199119572",
-      instagram: "@ahmadrafayhandwork",
-      facebook: "Ahmad Rafay Handwork",
+      siteName: "AdaaraPk",
+      tagline: "Comfort · Quality · Honest Pricing",
+      whatsapp: "03188539704",
+      instagram: "@adaraa.pk",
+      facebook: "",
       aboutText:
-        "From Rajanpur with love - authentic hand embroidery passed down through generations. We believe every woman deserves beautiful traditional wear without breaking the bank. Our skilled artisans create each piece with dedication and care, ensuring you receive nothing but the finest craftsmanship.",
-      heroTitle: "Ahmad Rafay Handwork",
-      heroSubtitle: "Traditional hand-embroidered shirts & trousers from Rajanpur",
+        "AdaaraPk is a women's clothing brand from Multan, Pakistan. With over 4 years of experience, we provide everyday Pakistani wear that combines comfort, quality, and honest pricing. For confident women who deserve nothing less.",
+      heroTitle: "AdaaraPk",
+      heroSubtitle: "Everyday Pakistani wear for confident women",
     },
   });
 
-  console.log("✅ Site settings created");
-  console.log("🎉 Database seed completed successfully!");
+  console.log("Site settings created");
+  console.log("Database seed completed successfully!");
+  console.log("----------------------------");
+  console.log(`Admin Email: ${adminEmail}`);
+  console.log(`Admin Password: ${adminPassword}`);
+  console.log("----------------------------");
 }
 
 main()

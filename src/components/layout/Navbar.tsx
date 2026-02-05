@@ -63,9 +63,10 @@ export function Navbar() {
           <div className="flex-shrink-0 flex justify-center flex-1 md:flex-none">
             <Link
               href="/"
-              className="font-serif text-2xl md:text-3xl font-bold text-charcoal-900 tracking-tight hover:opacity-80 transition-opacity"
+              className="font-serif text-2xl md:text-3xl font-bold tracking-tight hover:opacity-80 transition-opacity"
             >
-              AHMAD RAFAY
+              <span className="text-charcoal-900">Adaara</span>
+              <span className="text-gold">Pk</span>
             </Link>
           </div>
 
