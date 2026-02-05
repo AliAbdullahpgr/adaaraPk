@@ -29,7 +29,7 @@ export function Hero() {
             className="mb-8"
           >
             <span className="inline-block text-xs md:text-sm font-medium uppercase tracking-[0.3em] text-emerald-800 mb-4 border border-emerald-800/20 px-4 py-1.5 rounded-full">
-              Est. 2024 • Rajanpur
+              Est. 2024 • Multan
             </span>
             <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-charcoal-900 leading-[0.9] tracking-tight mb-6">
               <span className="block text-emerald-900">Handcrafted</span>
